@@ -2,10 +2,11 @@ import express from "express";
 import pgclient from "./db.js";
 import ProductRoutes from "./Routes/ProductRoutes.js";
 import CategoryRoutes from "./Routes/CategoryRoutes.js";   
-
+import AuthRoutes from "./Routes/AuthRoutes.js";
 
 const app = express();
 app.use(express.json());
+app.use("/api/auth", AuthRoutes);
 
 app.use("/api/products", ProductRoutes);
 app.use("/api/categories", CategoryRoutes);
