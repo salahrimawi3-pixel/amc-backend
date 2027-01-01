@@ -1,6 +1,6 @@
 import express from 'express';
 import pgclient from '../db.js';
-
+import adminAuth from "../middleware/adminAuth.js";
 
 
 const router = express.Router();
@@ -20,7 +20,7 @@ router.get('/:id', async (req, res) => {
 });
 
 //inserting a new product
-router.post("/", async (req, res) => {
+router.post("/", adminAuth, async (req, res) => {
   const { category_id, product_name, description, brand,
  car_model, price, stock, image_url } = req.body;
   const result = await pgclient.query(
@@ -32,7 +32,7 @@ RETURNING *`,
 });
 
 //update a product
-router.put("/:id", async (req, res) => {
+router.put("/:id", adminAuth, async (req, res) => {
   const { category_id, product_name, description, brand,
  car_model, price, stock, image_url } = req.body;
   const result = await pgclient.query(
@@ -48,7 +48,7 @@ router.put("/:id", async (req, res) => {
 
 
 //delete a product
-router.delete("/:id",  async (req, res) => {
+router.delete("/:id", adminAuth, async (req, res) => {
   const result = await pgclient.query("DELETE FROM products WHERE product_id = $1 RETURNING *",
     [req.params.id]
   );
